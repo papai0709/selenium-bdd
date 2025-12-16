@@ -118,7 +118,7 @@ public abstract class BasePage {
      * Refresh page
      */
     @Step("Refreshing page")
-    protected void refreshPage() {
+    public void refreshPage() {
         driver.navigate().refresh();
         logger.info("Page refreshed");
     }
