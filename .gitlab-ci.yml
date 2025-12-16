@@ -1,0 +1,157 @@
+stages:
+  - checkout
+  - build
+  - test
+  - report
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
+  MAVEN_CLI_OPTS: "--batch-mode --errors --fail-at-end --show-version"
+
+# Cache Maven dependencies
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - .m2/repository/
+    - target/
+
+# Stage 1: Checkout Code
+checkout:
+  stage: checkout
+  image: maven:3.9-eclipse-temurin-17
+  script:
+    - echo "Checking out code from branch ${CI_COMMIT_REF_NAME}"
+    - ls -la
+  only:
+    - branches
+    - tags
+  artifacts:
+    paths:
+      - .
+    expire_in: 1 hour
+
+# Stage 2: Maven Build
+build:
+  stage: build
+  image: maven:3.9-eclipse-temurin-17
+  dependencies:
+    - checkout
+  script:
+    - echo "Building project with Maven"
+    - mvn $MAVEN_CLI_OPTS clean compile
+  only:
+    - branches
+    - tags
+  artifacts:
+    paths:
+      - target/
+      - .m2/repository/
+    expire_in: 1 hour
+
+# Stage 3: Execute Smoke Tests
+test:smoke:
+  stage: test
+  image: maven:3.9-eclipse-temurin-17
+  dependencies:
+    - build
+  before_script:
+    - echo "Installing Chrome browser"
+    - apt-get update
+    - apt-get install -y wget gnupg
+    - wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | apt-key add -
+    - echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" >> /etc/apt/sources.list.d/google.list
+    - apt-get update
+    - apt-get install -y google-chrome-stable
+    - google-chrome --version
+  script:
+    - echo "Executing Smoke Tests"
+    - mvn $MAVEN_CLI_OPTS test -Dtest=SmokeTestRunner
+  only:
+    - branches
+    - tags
+  artifacts:
+    when: always
+    paths:
+      - target/cucumber-reports/
+      - target/allure-results/
+      - target/screenshots/
+      - target/logs/
+    expire_in: 7 days
+  allow_failure: false
+
+# Stage 3: Execute Regression Tests
+test:regression:
+  stage: test
+  image: maven:3.9-eclipse-temurin-17
+  dependencies:
+    - build
+  before_script:
+    - echo "Installing Chrome browser"
+    - apt-get update
+    - apt-get install -y wget gnupg
+    - wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | apt-key add -
+    - echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" >> /etc/apt/sources.list.d/google.list
+    - apt-get update
+    - apt-get install -y google-chrome-stable
+    - google-chrome --version
+  script:
+    - echo "Executing Regression Tests"
+    - mvn $MAVEN_CLI_OPTS test -Dtest=RegressionTestRunner
+  only:
+    - branches
+    - tags
+  when: manual
+  artifacts:
+    when: always
+    paths:
+      - target/cucumber-reports/
+      - target/allure-results/
+      - target/screenshots/
+      - target/logs/
+    expire_in: 7 days
+  allow_failure: true
+
+# Stage 4: Generate and Publish Allure Report
+report:allure:
+  stage: report
+  image: maven:3.9-eclipse-temurin-17
+  dependencies:
+    - test:smoke
+  before_script:
+    - echo "Installing Allure CLI"
+    - apt-get update && apt-get install -y wget
+    - wget https://github.com/allure-framework/allure2/releases/download/2.29.0/allure-2.29.0.tgz
+    - tar -zxvf allure-2.29.0.tgz -C /opt/
+    - ln -s /opt/allure-2.29.0/bin/allure /usr/bin/allure
+    - allure --version
+  script:
+    - echo "Generating Allure Report"
+    - allure generate target/allure-results --clean -o target/allure-report
+    - echo "Allure report generated successfully"
+  only:
+    - branches
+    - tags
+  artifacts:
+    when: always
+    paths:
+      - target/allure-report/
+    expire_in: 30 days
+  allow_failure: false
+
+# Stage 4: Publish HTML Reports
+pages:
+  stage: report
+  dependencies:
+    - report:allure
+  script:
+    - mkdir -p public
+    - cp -r target/allure-report/* public/ || echo "No allure report found"
+    - cp -r target/cucumber-reports/* public/ || echo "No cucumber reports found"
+    - echo "Reports published to GitLab Pages"
+  artifacts:
+    paths:
+      - public
+    expire_in: 30 days
+  only:
+    - main
+    - master

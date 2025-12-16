@@ -1,0 +1,31 @@
+# Target directory
+target/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# Maven
+.m2/
+
+# Logs
+*.log
+logs/
+
+# Screenshots
+screenshots/
+
+# Allure
+allure-results/
+allure-report/
+
+# Mac
+.DS_Store
+
+# Test output
+test-output/
+cucumber-reports/
