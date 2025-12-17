@@ -111,6 +111,7 @@ public abstract class BasePage {
     @Step("Navigating to URL: {url}")
     protected void navigateToUrl(String url) {
         driver.get(url);
+        driver.manage().window().maximize();
         logger.info("Navigated to URL: {}", url);
     }
 

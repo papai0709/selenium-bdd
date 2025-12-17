@@ -78,4 +78,9 @@ public class LoginPage extends BasePage {
     public boolean isErrorMessageDisplayed() {
         return isElementDisplayed(errorMessage);
     }
+
+    @Step("After login just print message")
+    public void afterLoginJustPrintMessage() {
+        logger.info("Logged in successfully, this is just a print message.");
+    }
 }

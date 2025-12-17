@@ -259,6 +259,18 @@ Screenshots are automatically captured on test failure:
 
 ## 🛠️ Troubleshooting
 
+### Issue: AspectJ Weaving Error (Java 9+)
+```
+java.lang.RuntimeException: The aspect weaver cannot determine any valid method...
+```
+
+**Solution:** This is already fixed in the framework! The `pom.xml` includes:
+- AspectJ 1.9.22 (compatible with Java 17-24)
+- Required JVM arguments (`--add-opens`) for Java module system
+- AspectJ weaver dependency properly configured
+
+See `ASPECTJ_FIX.md` for detailed information.
+
 ### Issue: WebDriver not found
 ```bash
 # WebDriverManager handles this automatically

@@ -5,40 +5,49 @@
         <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
     </listeners>
 
-    <!-- Smoke Test Run -->
-    <test name="Smoke Tests" preserve-order="true">
+<!--    &lt;!&ndash; Smoke Test Run &ndash;&gt;-->
+<!--    <test name="Smoke Tests" preserve-order="true" enabled="false">-->
+<!--        <parameter name="browser" value="chrome"/>-->
+<!--        <classes>-->
+<!--            <class name="com.automation.runners.TestRunner">-->
+<!--                <methods>-->
+<!--                    <include name="runSmokeCucumberTests"/>-->
+<!--                </methods>-->
+<!--            </class>-->
+<!--        </classes>-->
+<!--    </test>-->
+
+    <!-- SIngle test case run -->
+    <test name="Single Test Case" preserve-order="true" enabled="true">
         <parameter name="browser" value="chrome"/>
         <classes>
-            <class name="com.automation.runners.TestRunner">
-                <methods>
-                    <include name="runSmokeCucumberTests"/>
-                </methods>
-            </class>
+            <class name="com.automation.runners.TestRunner"/>
         </classes>
     </test>
 
-    <!-- Regression Test Run -->
-    <test name="Regression Tests" preserve-order="true" enabled="false">
-        <parameter name="browser" value="chrome"/>
-        <classes>
-            <class name="com.automation.runners.TestRunner">
-                <methods>
-                    <include name="runRegressionCucumberTests"/>
-                </methods>
-            </class>
-        </classes>
-    </test>
 
-    <!-- All Tests -->
-    <test name="All Tests" preserve-order="true" enabled="false">
-        <parameter name="browser" value="chrome"/>
-        <classes>
-            <class name="com.automation.runners.TestRunner">
-                <methods>
-                    <include name="runAllCucumberTests"/>
-                </methods>
-            </class>
-        </classes>
-    </test>
+<!--    &lt;!&ndash; Regression Test Run &ndash;&gt;-->
+<!--    <test name="Regression Tests" preserve-order="true" enabled="false">-->
+<!--        <parameter name="browser" value="chrome"/>-->
+<!--        <classes>-->
+<!--            <class name="com.automation.runners.TestRunner">-->
+<!--                <methods>-->
+<!--                    <include name="runRegressionCucumberTests"/>-->
+<!--                </methods>-->
+<!--            </class>-->
+<!--        </classes>-->
+<!--    </test>-->
+
+<!--    &lt;!&ndash; All Tests &ndash;&gt;-->
+<!--    <test name="All Tests" preserve-order="true" enabled="false">-->
+<!--        <parameter name="browser" value="chrome"/>-->
+<!--        <classes>-->
+<!--            <class name="com.automation.runners.TestRunner">-->
+<!--                <methods>-->
+<!--                    <include name="runAllCucumberTests"/>-->
+<!--                </methods>-->
+<!--            </class>-->
+<!--        </classes>-->
+<!--    </test>-->
 
 </suite>

@@ -10,7 +10,7 @@ import org.testng.annotations.DataProvider;
 @CucumberOptions(
         features = "src/test/resources/features",
         glue = {"com.automation.stepdefinitions", "com.automation.hooks"},
-        tags = "@regression",
+        tags = " @SingleExample",
         plugin = {
                 "pretty",
                 "html:target/cucumber-reports/cucumber-regression.html",

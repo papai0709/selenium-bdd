@@ -1,4 +1,6 @@
 @smoke @regression
+# Author: Jay
+
 Feature: User Login
   As a user
   I want to login to the application
@@ -55,3 +57,16 @@ Feature: User Login
       | standard_user           | secret_sauce |
       | problem_user            | secret_sauce |
       | performance_glitch_user | secret_sauce |
+
+  @positive @login
+  Scenario: Successful login with performance glitch user
+    When user logs in with username "performance_glitch_user" and password "secret_sauce"
+    Then user should be redirected to products page
+    And products page title should be "Products"
+
+   @edge @SingleExample @locked
+    Scenario: Login and print message
+     Then just print message
+
+
+

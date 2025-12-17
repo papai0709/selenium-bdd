@@ -4,7 +4,7 @@ Feature: User Login with DataTable
   I want to test login with multiple user credentials using DataTable
   So that I can verify different user scenarios
 
-  @datatable @login
+  @datatable @login  @SingleExample
   Scenario: Login with multiple users using DataTable
     Given user is on the login page
     When user logs in with the following credentials:

@@ -32,6 +32,7 @@ public class DataTableSteps {
         
         for (Map<String, String> credential : credentials) {
             String username = credential.get("username");
+            System.out.println(username);
             String password = credential.get("password");
             boolean shouldSucceed = Boolean.parseBoolean(credential.get("shouldSucceed"));
             

@@ -5,6 +5,7 @@ import com.automation.utils.ConfigManager;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import io.opentelemetry.exporter.logging.SystemOutLogRecordExporter;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.testng.Assert;
@@ -68,5 +69,16 @@ public class LoginSteps {
         logger.info("Step: Verifying error message is displayed");
         Assert.assertTrue(loginPage.isErrorMessageDisplayed(), 
             "Error message should be displayed");
+    }
+
+    @When("user logs in with junk username {string} and password {string}")
+    public void userLogsInWithJunkUsernameAndPassword(String arg0, String arg1) {
+        logger.info("Step: User logs in with junk username and password");
+        loginPage.login("junkUser", "junkPass");
+    }
+
+    @Then("just print message")
+    public void justPrintMessage() {
+        loginPage.afterLoginJustPrintMessage();
     }
 }
