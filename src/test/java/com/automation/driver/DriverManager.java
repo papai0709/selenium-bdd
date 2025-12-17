@@ -47,8 +47,12 @@ public class DriverManager {
                 chromeOptions.addArguments("--remote-allow-origins=*");
                 chromeOptions.addArguments("--disable-dev-shm-usage");
                 chromeOptions.addArguments("--no-sandbox");
+                chromeOptions.addArguments("--disable-setuid-sandbox");
                 chromeOptions.addArguments("--disable-gpu");
                 chromeOptions.addArguments("--window-size=1920,1080");
+                chromeOptions.addArguments("--disable-blink-features=AutomationControlled");
+                chromeOptions.addArguments("--disable-extensions");
+                chromeOptions.addArguments("--disable-software-rasterizer");
                 webDriver = new ChromeDriver(chromeOptions);
                 break;
 

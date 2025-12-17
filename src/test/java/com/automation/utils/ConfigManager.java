@@ -31,19 +31,29 @@ public class ConfigManager {
     }
 
     public static String getProperty(String key) {
+        // Check system properties first (for Maven -D parameters like -Dheadless=true)
+        String systemValue = System.getProperty(key);
+        if (systemValue != null) {
+            logger.info("Using system property for key '{}': {}", key, systemValue);
+            return systemValue;
+        }
+
+        // Fall back to config file properties
         String value = properties.getProperty(key);
         if (value == null) {
-            logger.warn("Property key '{}' not found in configuration file", key);
+            logger.warn("Property key '{}' not found in configuration file or system properties", key);
         }
         return value;
     }
 
     public static String getBrowser() {
-        return getProperty("browser");
+        String browser = getProperty("browser");
+        return browser != null ? browser : "chrome";
     }
 
     public static boolean isHeadless() {
-        return Boolean.parseBoolean(getProperty("headless"));
+        String headless = getProperty("headless");
+        return headless != null ? Boolean.parseBoolean(headless) : false;
     }
 
     public static int getImplicitWait() {
